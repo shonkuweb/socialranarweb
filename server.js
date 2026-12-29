@@ -144,6 +144,7 @@ function buildUserEmailHtml(name) {
 <html lang="en">
 <body style="margin:0;padding:24px;background:#07080d;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f5f7fb;">
   <div style="max-width:520px;margin:0 auto;background:#11141d;border:1px solid #262c3a;border-radius:20px;padding:32px;">
+    <img src="https://socialranar.com/logo.png" alt="Social Ranar" width="52" height="52" style="display:block;border-radius:12px;margin:0 0 16px;" />
     <h1 style="margin:0 0 6px;font-size:24px;color:#ffffff;">Welcome to Social Ranar</h1>
     <p style="margin:0 0 20px;color:#9aa3b5;font-size:14px;">Early Access &middot; Internal Testing Invite</p>
     <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#dbe4ff;">
@@ -271,6 +272,19 @@ const server = http.createServer(async (req, res) => {
     }
 
     return sendJson(res, 200, { ok: true, emailed });
+  }
+
+  // Static image asset
+  if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/logo.png') {
+    const logoPath = path.join(PUBLIC_DIR, 'logo.png');
+    if (fs.existsSync(logoPath)) {
+      res.writeHead(200, {
+        'Content-Type': 'image/png',
+        'Cache-Control': 'public, max-age=604800',
+      });
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(logoPath).pipe(res);
+    }
   }
 
   // Static page routes

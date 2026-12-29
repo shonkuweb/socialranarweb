@@ -3,6 +3,7 @@ FROM node:20-alpine
 WORKDIR /app
 
 COPY server.js ./server.js
+COPY logo.png ./public/logo.png
 COPY index.html ./public/index.html
 COPY waitlist ./public/waitlist
 COPY privacy ./public/privacy

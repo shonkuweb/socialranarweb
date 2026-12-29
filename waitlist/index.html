@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Join the Early Access Waitlist — Social Ranar</title>
   <meta name="description" content="Enter your name and email to receive your early access Google Play download link from the Social Ranar team." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230A0B10'/%3E%3Cstop offset='1' stop-color='%231B1630'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0.2' y1='0.2' x2='0.8' y2='0.8'%3E%3Cstop offset='0' stop-color='%231D9BF0'/%3E%3Cstop offset='0.5' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%23F43F5E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='28' fill='url(%23bg)'/%3E%3Cpath d='M34 74V42a16 16 0 0 1 16-16h9a16 16 0 0 1 0 32H46m10 0l17 17' fill='none' stroke='url(%23g)' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='56' cy='42' r='4.8' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
   <style>
     :root {
       color-scheme: dark;
@@ -94,11 +95,13 @@
       letter-spacing: -0.02em;
     }
 
-    .brand svg {
-      width: 34px;
-      height: 34px;
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       flex-shrink: 0;
-      filter: drop-shadow(0 6px 18px rgba(139, 92, 246, 0.35));
+      display: block;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.28);
     }
 
     .nav-links {
@@ -573,23 +576,7 @@
 
   <header class="site-header container">
     <a class="brand" href="/" aria-label="Social Ranar home">
-      <svg viewBox="0 0 108 108" width="34" height="34" aria-hidden="true">
-        <defs>
-          <linearGradient id="ranarBg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#0A0B10" />
-            <stop offset="1" stop-color="#1B1630" />
-          </linearGradient>
-          <linearGradient id="ranarGrad" x1="0.2" y1="0.2" x2="0.8" y2="0.8">
-            <stop offset="0" stop-color="#1D9BF0" />
-            <stop offset="0.5" stop-color="#8B5CF6" />
-            <stop offset="1" stop-color="#F43F5E" />
-          </linearGradient>
-        </defs>
-        <rect width="108" height="108" rx="28" fill="url(#ranarBg)" />
-        <path d="M46 35c0-5-5-8-11-8-7 0-11 4-11 9 0 6 6 8 12 10 6 2 11 5 11 12 0 7-6 11-13 11-7 0-12-4-12-9" fill="none" stroke="url(#ranarGrad)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M56 77V41a14 14 0 0 1 14-14h4a13 13 0 0 1 0 26H64m8 0l14 24" fill="none" stroke="url(#ranarGrad)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="72" cy="40" r="4" fill="#fff" />
-      </svg>
+      <img src="/logo.png" alt="Social Ranar logo" width="36" height="36" />
       <span>Social Ranar</span>
     </a>
 
