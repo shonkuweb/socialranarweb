@@ -142,24 +142,24 @@ function buildUserEmailHtml(name) {
   const testUrl = escapeHtml(INTERNAL_TEST_URL);
   return `<!DOCTYPE html>
 <html lang="en">
-<body style="margin:0;padding:24px;background:#07080d;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f5f7fb;">
-  <div style="max-width:520px;margin:0 auto;background:#11141d;border:1px solid #262c3a;border-radius:20px;padding:32px;">
-    <img src="https://socialranar.com/logo.png" alt="Social Ranar" width="52" height="52" style="display:block;border-radius:12px;margin:0 0 16px;" />
+<body style="margin:0;padding:24px;background:#09060b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#faf5f7;">
+  <div style="max-width:520px;margin:0 auto;background:#140c16;border:1px solid rgba(255,160,195,0.2);border-radius:20px;padding:32px;">
+    <img src="https://socialranar.com/logo.png?v=2" alt="Social Ranar" width="56" height="56" style="display:block;border-radius:14px;margin:0 0 16px;" />
     <h1 style="margin:0 0 6px;font-size:24px;color:#ffffff;">Welcome to Social Ranar</h1>
-    <p style="margin:0 0 20px;color:#9aa3b5;font-size:14px;">Early Access &middot; Internal Testing Invite</p>
-    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#dbe4ff;">
+    <p style="margin:0 0 20px;color:#ff8ab2;font-size:14px;font-weight:600;">Early Access &middot; Internal Testing Invite</p>
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#f3e8ee;">
       Hi ${firstName},
     </p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#dbe4ff;">
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#f3e8ee;">
       Thanks for joining the Social Ranar early access waitlist! Here is your Google Play internal testing download link:
     </p>
     <div style="text-align:center;margin:24px 0;">
-      <a href="${testUrl}" style="display:inline-block;padding:14px 26px;border-radius:12px;background:linear-gradient(135deg,#1d9bf0,#8b5cf6,#f43f5e);color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;">
+      <a href="${testUrl}" style="display:inline-block;padding:14px 26px;border-radius:12px;background:linear-gradient(135deg,#ff5c93,#e11d60,#b80046);color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;">
         Download on Google Play
       </a>
     </div>
-    <p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:#9aa3b5;">
-      Direct link: <a href="${testUrl}" style="color:#60a5fa;word-break:break-all;">${testUrl}</a>
+    <p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:#b5a3ac;">
+      Direct link: <a href="${testUrl}" style="color:#ff8ab2;word-break:break-all;">${testUrl}</a>
     </p>
     <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#9aa3b5;">
       <strong>Note:</strong> Internal testing requires your Google Play email to be approved by our team. If you don&rsquo;t see the install button right away, we&rsquo;ll add your email within a few hours—just check back using the same link.
@@ -274,8 +274,8 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, emailed });
   }
 
-  // Static image asset
-  if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/logo.png') {
+  // Static image asset (also serve as /favicon.ico fallback)
+  if ((req.method === 'GET' || req.method === 'HEAD') && (pathname === '/logo.png' || pathname === '/favicon.ico')) {
     const logoPath = path.join(PUBLIC_DIR, 'logo.png');
     if (fs.existsSync(logoPath)) {
       res.writeHead(200, {

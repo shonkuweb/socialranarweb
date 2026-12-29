@@ -5,30 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Join the Early Access Waitlist — Social Ranar</title>
   <meta name="description" content="Enter your name and email to receive your early access Google Play download link from the Social Ranar team." />
-  <link rel="icon" type="image/png" href="/logo.png" />
-  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/logo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="apple-touch-icon" href="/logo.png?v=2" />
+  <meta name="theme-color" content="#E11D60" />
   <style>
     :root {
       color-scheme: dark;
-      --bg: #07080d;
-      --surface: rgba(17, 20, 29, 0.82);
-      --surface-solid: #11141d;
-      --surface-elevated: #171b27;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f5f7fb;
-      --text-muted: #9aa3b5;
-      --text-soft: #737d91;
-      --blue: #1d9bf0;
-      --violet: #8b5cf6;
-      --rose: #f43f5e;
+      --bg: #09060b;
+      --surface: rgba(20, 12, 22, 0.84);
+      --surface-solid: #140c16;
+      --surface-elevated: #1c1120;
+      --border: rgba(255, 160, 195, 0.14);
+      --border-strong: rgba(255, 160, 195, 0.24);
+      --text: #faf5f7;
+      --text-muted: #b5a3ac;
+      --text-soft: #8a7380;
+      --pink: #ff5c93;
+      --magenta: #e11d60;
+      --crimson: #b80046;
       --green: #22c55e;
-      --error: #fb7185;
-      --error-bg: rgba(244, 63, 94, 0.1);
-      --grad: linear-gradient(135deg, #1d9bf0 0%, #8b5cf6 52%, #f43f5e 100%);
+      --error: #ff7a99;
+      --error-bg: rgba(225, 29, 96, 0.12);
+      --grad: linear-gradient(135deg, #ff5c93 0%, #e11d60 55%, #b80046 100%);
       --radius-lg: 24px;
       --radius-md: 14px;
-      --shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 107, 156, 0.12);
     }
 
     *, *::before, *::after {
@@ -49,9 +51,9 @@
       position: relative;
       overflow-x: clip;
       background:
-        radial-gradient(60rem 40rem at 12% 8%, rgba(29, 155, 240, 0.16), transparent 60%),
-        radial-gradient(50rem 36rem at 88% 12%, rgba(139, 92, 246, 0.18), transparent 62%),
-        radial-gradient(48rem 32rem at 76% 88%, rgba(244, 63, 94, 0.12), transparent 60%),
+        radial-gradient(58rem 40rem at 12% 8%, rgba(255, 92, 147, 0.22), transparent 60%),
+        radial-gradient(48rem 36rem at 88% 12%, rgba(225, 29, 96, 0.2), transparent 62%),
+        radial-gradient(46rem 32rem at 76% 88%, rgba(184, 0, 70, 0.18), transparent 60%),
         var(--bg);
     }
 
@@ -140,11 +142,11 @@
       gap: 0.5rem;
       padding: 0.38rem 0.85rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 92, 147, 0.12);
+      border: 1px solid rgba(255, 92, 147, 0.28);
       font-size: 0.82rem;
       font-weight: 600;
-      color: #dbe4ff;
+      color: #ffd6e4;
       letter-spacing: 0.01em;
       margin-block-end: 1.35rem;
     }
@@ -201,9 +203,9 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #c4b5fd;
+      background: rgba(255, 92, 147, 0.12);
+      border: 1px solid rgba(255, 92, 147, 0.24);
+      color: #ff8ab2;
     }
 
     .feature-item strong {
@@ -300,7 +302,7 @@
     }
 
     .required-mark {
-      color: var(--rose);
+      color: var(--pink);
     }
 
     .hint {
@@ -333,9 +335,9 @@
 
     input:focus-visible {
       outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.25);
-      background: rgba(10, 13, 21, 0.95);
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 92, 147, 0.26);
+      background: rgba(16, 9, 18, 0.96);
     }
 
     .error-msg {
@@ -377,13 +379,13 @@
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.32);
+      box-shadow: 0 12px 30px rgba(225, 29, 96, 0.36);
       transition: transform 0.15s ease, box-shadow 0.18s ease, opacity 0.18s ease;
     }
 
     .submit-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 16px 36px rgba(139, 92, 246, 0.42);
+      box-shadow: 0 16px 38px rgba(225, 29, 96, 0.5);
     }
 
     .submit-btn:active {
@@ -391,7 +393,7 @@
     }
 
     .submit-btn:focus-visible {
-      outline: 3px solid var(--blue);
+      outline: 3px solid var(--pink);
       outline-offset: 3px;
     }
 
@@ -496,7 +498,7 @@
     }
 
     .secondary-btn:focus-visible {
-      outline: 3px solid var(--blue);
+      outline: 3px solid var(--pink);
       outline-offset: 2px;
     }
 
@@ -576,7 +578,7 @@
 
   <header class="site-header container">
     <a class="brand" href="/" aria-label="Social Ranar home">
-      <img src="/logo.png" alt="Social Ranar logo" width="36" height="36" />
+      <img src="/logo.png?v=2" alt="Social Ranar logo" width="36" height="36" />
       <span>Social Ranar</span>
     </a>
 
