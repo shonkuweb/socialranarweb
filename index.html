@@ -27,6 +27,10 @@
       text-decoration: none;
     }
     a.card:hover { border-color: #f65089; }
+    a.card.featured {
+      border-color: rgba(139, 92, 246, 0.55);
+      background: linear-gradient(135deg, rgba(29, 155, 240, 0.14), rgba(139, 92, 246, 0.14), rgba(244, 63, 94, 0.12));
+    }
     a.card strong { color: #ffffff; display: block; }
     a.card span { color: #8f9bb3; font-size: 0.92rem; }
   </style>
@@ -36,6 +40,10 @@
   <p class="muted">Share posts, 24-hour stories, and short video reels.</p>
 
   <div class="links">
+    <a class="card featured" href="/waitlist">
+      <strong>Join the Early Access Waitlist &rarr;</strong>
+      <span>Enter your name and email to get the Android download link.</span>
+    </a>
     <a class="card" href="/privacy">
       <strong>Privacy Policy</strong>
       <span>How Social Ranar collects, uses, and protects your information.</span>

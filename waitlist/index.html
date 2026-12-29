@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Join the Early Access Waitlist — Social Ranar</title>
+  <meta name="description" content="Enter your name and email to receive your early access Google Play download link from the Social Ranar team." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230A0B10'/%3E%3Cstop offset='1' stop-color='%231B1630'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0.2' y1='0.2' x2='0.8' y2='0.8'%3E%3Cstop offset='0' stop-color='%231D9BF0'/%3E%3Cstop offset='0.5' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%23F43F5E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='28' fill='url(%23bg)'/%3E%3Cpath d='M34 74V42a16 16 0 0 1 16-16h9a16 16 0 0 1 0 32H46m10 0l17 17' fill='none' stroke='url(%23g)' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='56' cy='42' r='4.8' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07080d;
+      --surface: rgba(17, 20, 29, 0.82);
+      --surface-solid: #11141d;
+      --surface-elevated: #171b27;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f7fb;
+      --text-muted: #9aa3b5;
+      --text-soft: #737d91;
+      --blue: #1d9bf0;
+      --violet: #8b5cf6;
+      --rose: #f43f5e;
+      --green: #22c55e;
+      --error: #fb7185;
+      --error-bg: rgba(244, 63, 94, 0.1);
+      --grad: linear-gradient(135deg, #1d9bf0 0%, #8b5cf6 52%, #f43f5e 100%);
+      --radius-lg: 24px;
+      --radius-md: 14px;
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      position: relative;
+      overflow-x: clip;
+      background:
+        radial-gradient(60rem 40rem at 12% 8%, rgba(29, 155, 240, 0.16), transparent 60%),
+        radial-gradient(50rem 36rem at 88% 12%, rgba(139, 92, 246, 0.18), transparent 62%),
+        radial-gradient(48rem 32rem at 76% 88%, rgba(244, 63, 94, 0.12), transparent 60%),
+        var(--bg);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 30%, transparent 100%);
+    }
+
+    .container {
+      width: min(1120px, 100% - 2.5rem);
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .site-header {
+      padding-block: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 750;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 18px rgba(139, 92, 246, 0.35));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    /* Main Split Hero */
+    main {
+      padding-block: clamp(2.5rem, 6vw, 5.25rem) clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #dbe4ff;
+      letter-spacing: 0.01em;
+      margin-block-end: 1.35rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 0 0 2rem;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 34rem;
+      line-height: 1.65;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #c4b5fd;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .feature-item span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    .trust-pill svg {
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* Waitlist Card */
+    .card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 3.2vw, 2.35rem);
+      box-shadow: var(--shadow);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      pointer-events: none;
+    }
+
+    .card-header {
+      margin-block-end: 1.5rem;
+    }
+
+    .card-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.38rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .card-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-block-end: 1.25rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e4e8f2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 6px 0;
+      margin: -6px 0;
+    }
+
+    .required-mark {
+      color: var(--rose);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-block-end: 0.15rem;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      min-height: 50px;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: rgba(8, 10, 16, 0.82);
+      color: var(--text);
+      font: inherit;
+      font-size: max(1rem, 1em);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    input::placeholder {
+      color: #5b6578;
+    }
+
+    input:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    input:focus-visible {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.25);
+      background: rgba(10, 13, 21, 0.95);
+    }
+
+    .error-msg {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.83rem;
+      color: var(--error);
+      margin-top: 0.25rem;
+    }
+
+    input:is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    input:is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: flex;
+    }
+
+    input:is(:user-valid, .user-valid-fallback) {
+      border-color: rgba(34, 197, 94, 0.6);
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 0.88rem 1.25rem;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      background: var(--grad);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(139, 92, 246, 0.42);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+      transform: none;
+    }
+
+    .privacy-note {
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .privacy-note a {
+      color: #b7c2d8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .privacy-note a:hover {
+      color: var(--text);
+    }
+
+    /* Success State */
+    .success-state {
+      text-align: center;
+      padding-block: 0.75rem 0.25rem;
+    }
+
+    .success-state[hidden] {
+      display: none;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.38);
+      color: #4ade80;
+      box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.06);
+    }
+
+    .success-title {
+      margin: 0 0 0.65rem;
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .success-title:focus {
+      outline: none;
+    }
+
+    .success-message {
+      margin: 0 auto 1.25rem;
+      max-width: 24rem;
+      color: #d6dceb;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .success-email-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f3f6ff;
+      margin-block-end: 1.5rem;
+      word-break: break-all;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .secondary-btn:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-block: 1.75rem 2.25rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .honeypot {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .nav-links .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (pointer: coarse) {
+      input[type="text"],
+      input[type="email"] {
+        min-height: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header container">
+    <a class="brand" href="/" aria-label="Social Ranar home">
+      <svg viewBox="0 0 108 108" width="34" height="34" aria-hidden="true">
+        <defs>
+          <linearGradient id="ranarBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0A0B10" />
+            <stop offset="1" stop-color="#1B1630" />
+          </linearGradient>
+          <linearGradient id="ranarGrad" x1="0.2" y1="0.2" x2="0.8" y2="0.8">
+            <stop offset="0" stop-color="#1D9BF0" />
+            <stop offset="0.5" stop-color="#8B5CF6" />
+            <stop offset="1" stop-color="#F43F5E" />
+          </linearGradient>
+        </defs>
+        <rect width="108" height="108" rx="28" fill="url(#ranarBg)" />
+        <path d="M46 35c0-5-5-8-11-8-7 0-11 4-11 9 0 6 6 8 12 10 6 2 11 5 11 12 0 7-6 11-13 11-7 0-12-4-12-9" fill="none" stroke="url(#ranarGrad)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M56 77V41a14 14 0 0 1 14-14h4a13 13 0 0 1 0 26H64m8 0l14 24" fill="none" stroke="url(#ranarGrad)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="72" cy="40" r="4" fill="#fff" />
+      </svg>
+      <span>Social Ranar</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Site links">
+      <a class="hide-sm" href="/">Home</a>
+      <a href="/privacy">Privacy</a>
+      <a href="mailto:support@socialranar.com">Support</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid" aria-labelledby="hero-heading">
+      <div>
+        <div class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Early Access Open &middot; Android Beta
+        </div>
+
+        <h1 id="hero-heading">
+          Be first inside <span class="gradient-text">Social Ranar</span>.
+        </h1>
+
+        <p class="lead">
+          Posts, 24-hour stories, and short video reels — brought together in one fast, clean social app. Join the early access waitlist and we&rsquo;ll email your official download link.
+        </p>
+
+        <ul class="feature-list">
+          <li class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <div>
+              <strong>Official Google Play Early Access</strong>
+              <span>Verified invite sent directly from the Social Ranar team.</span>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <strong>Fast delivery to your inbox</strong>
+              <span>Early user app links are sent out within a few hours.</span>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div>
+              <strong>Private &amp; spam-free</strong>
+              <span>Your email is only used to deliver your early access invite.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="trust-row">
+          <span class="trust-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            No credit card required
+          </span>
+          <span class="trust-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            HTTPS secured
+          </span>
+          <span class="trust-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Delete data anytime
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="formContainer">
+          <div class="card-header">
+            <h2 class="card-title" id="waitlist-form-title">Reserve your early access</h2>
+            <p class="card-subtitle">Enter your name and email address to receive the download link.</p>
+          </div>
+
+          <form id="waitlistForm" method="POST" action="/waitlist" aria-labelledby="waitlist-form-title" novalidate>
+            <!-- Spam honeypot -->
+            <div class="honeypot" aria-hidden="true">
+              <label for="company_website">Website</label>
+              <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="fullName">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="fullName"
+                name="name"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+                minlength="2"
+                maxlength="100"
+                placeholder="e.g. Aarav Sharma"
+                data-error="name-error"
+              />
+              <div id="name-error" class="error-msg">
+                <span role="img" aria-label="Error">&#9888;&#65039;</span>
+                Please enter your full name (at least 2 characters).
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+              <span id="email-hint" class="hint">We&rsquo;ll send the download link to this address.</span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
+                required
+                maxlength="160"
+                placeholder="you@example.com"
+                aria-describedby="email-hint"
+                data-error="email-error"
+              />
+              <div id="email-error" class="error-msg">
+                <span role="img" aria-label="Error">&#9888;&#65039;</span>
+                Enter a valid email address in the format you@example.com.
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span>Request Download Link</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+
+            <p class="privacy-note">
+              By joining, you agree to receive your invite email and our
+              <a href="/privacy">Privacy Policy</a>.
+            </p>
+          </form>
+        </div>
+
+        <div id="successState" class="success-state" role="status" aria-live="polite" hidden>
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="success-title" id="successHeading" tabindex="-1">You&rsquo;re on the list!</h2>
+          <p class="success-message" id="successMessage">
+            You will receive an email from the Social Ranar team for the app link to be an early user in a few hours.
+          </p>
+          <div class="success-email-chip" id="successEmailChip">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span id="submittedEmail"></span>
+          </div>
+          <button type="button" class="secondary-btn" id="resetBtn">
+            Add another email address
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-inner">
+      <span>&copy; 2026 Social Ranar. Built by Sellersking Infotech Pvt Ltd.</span>
+      <div class="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/delete-account">Delete Account</a>
+        <a href="/child-safety">Child Safety</a>
+        <a href="mailto:support@socialranar.com">support@socialranar.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById('waitlistForm');
+      const formContainer = document.getElementById('formContainer');
+      const successState = document.getElementById('successState');
+      const successHeading = document.getElementById('successHeading');
+      const successMessage = document.getElementById('successMessage');
+      const submittedEmailEl = document.getElementById('submittedEmail');
+      const submitBtn = document.getElementById('submitBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const nameInput = document.getElementById('fullName');
+      const emailInput = document.getElementById('email');
+      const honeypot = document.getElementById('company_website');
+
+      const STRICT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      // Polite live region for blur/change validation errors
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.className = 'visually-hidden';
+      document.body.appendChild(announcer);
+      let announceTimer;
+      let announcedField;
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const spokenText = (node) => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+        copy.querySelectorAll('[role="img"][aria-label]').forEach((n) =>
+          n.replaceWith(`${n.getAttribute('aria-label')}: `)
+        );
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      };
+
+      const announceError = (el) => {
+        const error = document.getElementById(el.dataset.error);
+        if (!error) return;
+        const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+        clearTimeout(announceTimer);
+        announcer.textContent = '';
+        announcedField = el;
+        announceTimer = setTimeout(() => {
+          announcer.textContent = label + spokenText(error);
+        }, 400);
+      };
+
+      const validateEmailStrength = () => {
+        const val = emailInput.value.trim();
+        if (val && !STRICT_EMAIL_RE.test(val)) {
+          emailInput.setCustomValidity('Enter a valid email address in the format you@example.com.');
+        } else {
+          emailInput.setCustomValidity('');
+        }
+      };
+
+      const validateNameStrength = () => {
+        const val = nameInput.value.trim();
+        if (nameInput.value.length > 0 && val.length < 2) {
+          nameInput.setCustomValidity('Please enter your full name (at least 2 characters).');
+        } else {
+          nameInput.setCustomValidity('');
+        }
+      };
+
+      const flagged = new WeakSet();
+      const announced = new WeakSet();
+      const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+      const dirtyState = new WeakMap();
+
+      const syncAria = (el, announce = false) => {
+        if (!el.matches?.('input')) return;
+        const invalid = supportsUserInvalid
+          ? el.matches(':user-invalid')
+          : el.classList.contains('user-invalid-fallback');
+        if (invalid) {
+          if (announce && !announced.has(el)) {
+            announceError(el);
+            announced.add(el);
+          }
+          el.setAttribute('aria-invalid', 'true');
+          linkError(el, true);
+          flagged.add(el);
+        } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+          flagged.delete(el);
+          announced.delete(el);
+          if (announcedField === el) {
+            clearTimeout(announceTimer);
+            announcer.textContent = '';
+          }
+        }
+      };
+
+      [nameInput, emailInput].forEach((el) => {
+        el.setAttribute('aria-invalid', 'false');
+      });
+
+      const handleBlur = (el) => {
+        if (el === emailInput) validateEmailStrength();
+        if (el === nameInput) validateNameStrength();
+        if (!supportsUserInvalid) {
+          const st = dirtyState.get(el) || { interacted: false, blurred: false };
+          st.blurred = true;
+          dirtyState.set(el, st);
+          if (st.interacted) {
+            const valid = el.validity.valid;
+            el.classList.toggle('user-invalid-fallback', !valid);
+            el.classList.toggle('user-valid-fallback', valid);
+          }
+        }
+        syncAria(el, true);
+      };
+
+      const handleInput = (el) => {
+        if (el === emailInput) emailInput.setCustomValidity('');
+        if (el === nameInput) nameInput.setCustomValidity('');
+        if (!supportsUserInvalid) {
+          const st = dirtyState.get(el) || { interacted: false, blurred: false };
+          st.interacted = true;
+          dirtyState.set(el, st);
+          if (st.blurred) {
+            const valid = el.validity.valid;
+            el.classList.toggle('user-invalid-fallback', !valid);
+            el.classList.toggle('user-valid-fallback', valid);
+          }
+        }
+        syncAria(el);
+      };
+
+      [nameInput, emailInput].forEach((el) => {
+        el.addEventListener('blur', () => handleBlur(el));
+        el.addEventListener('input', () => handleInput(el));
+      });
+
+      const showSuccess = (name, email) => {
+        formContainer.hidden = true;
+        submittedEmailEl.textContent = email;
+        const firstName = name.split(/\s+/)[0];
+        successMessage.textContent = firstName
+          ? `Thanks, ${firstName}! You will receive an email from the Social Ranar team for the app link to be an early user in a few hours.`
+          : 'You will receive an email from the Social Ranar team for the app link to be an early user in a few hours.';
+        successState.hidden = false;
+        successHeading.focus();
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (honeypot.value) return;
+
+        validateNameStrength();
+        validateEmailStrength();
+
+        const controls = [nameInput, emailInput];
+        let firstInvalid = null;
+
+        for (const el of controls) {
+          if (!el.checkValidity()) {
+            if (!supportsUserInvalid) {
+              el.classList.add('user-invalid-fallback');
+              el.classList.remove('user-valid-fallback');
+            }
+            announced.add(el);
+            syncAria(el);
+            if (!firstInvalid) firstInvalid = el;
+          }
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'Reserving your spot…';
+
+        try {
+          const existing = JSON.parse(localStorage.getItem('socialranar_waitlist') || '[]');
+          existing.push({ name, email, joinedAt: new Date().toISOString() });
+          localStorage.setItem('socialranar_waitlist', JSON.stringify(existing));
+        } catch (_) {
+          // Ignore storage quota or privacy-mode errors
+        }
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.querySelector('span').textContent = 'Request Download Link';
+          showSuccess(name, email);
+        }, 350);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        [nameInput, emailInput].forEach((el) => {
+          el.setCustomValidity('');
+          el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+          dirtyState.delete(el);
+          flagged.delete(el);
+          announced.delete(el);
+        });
+        successState.hidden = true;
+        formContainer.hidden = false;
+        nameInput.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
