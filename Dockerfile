@@ -1,10 +1,16 @@
-FROM nginx:alpine
+FROM node:20-alpine
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html /usr/share/nginx/html/index.html
-COPY waitlist /usr/share/nginx/html/waitlist
-COPY privacy /usr/share/nginx/html/privacy
-COPY delete-account /usr/share/nginx/html/delete-account
-COPY child-safety /usr/share/nginx/html/child-safety
+WORKDIR /app
 
+COPY server.js ./server.js
+COPY index.html ./public/index.html
+COPY waitlist ./public/waitlist
+COPY privacy ./public/privacy
+COPY delete-account ./public/delete-account
+COPY child-safety ./public/child-safety
+
+ENV PORT=80
+ENV DATA_DIR=/data
 EXPOSE 80
+
+CMD ["node", "server.js"]

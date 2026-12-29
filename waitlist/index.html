@@ -729,6 +729,8 @@
               </div>
             </div>
 
+            <div id="formErrorBanner" class="error-msg" role="alert" style="margin-bottom:0.9rem;"></div>
+
             <button type="submit" class="submit-btn" id="submitBtn">
               <span>Request Download Link</span>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -794,6 +796,7 @@
       const nameInput = document.getElementById('fullName');
       const emailInput = document.getElementById('email');
       const honeypot = document.getElementById('company_website');
+      const formErrorBanner = document.getElementById('formErrorBanner');
 
       const STRICT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -937,9 +940,12 @@
         successHeading.focus();
       };
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (honeypot.value) return;
+
+        formErrorBanner.style.display = 'none';
+        formErrorBanner.textContent = '';
 
         validateNameStrength();
         validateEmailStrength();
@@ -968,21 +974,26 @@
         const email = emailInput.value.trim().toLowerCase();
 
         submitBtn.disabled = true;
-        submitBtn.querySelector('span').textContent = 'Reserving your spot…';
+        submitBtn.querySelector('span').textContent = 'Sending invite…';
 
         try {
-          const existing = JSON.parse(localStorage.getItem('socialranar_waitlist') || '[]');
-          existing.push({ name, email, joinedAt: new Date().toISOString() });
-          localStorage.setItem('socialranar_waitlist', JSON.stringify(existing));
-        } catch (_) {
-          // Ignore storage quota or privacy-mode errors
-        }
-
-        setTimeout(() => {
+          const resp = await fetch('/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, company_website: honeypot.value }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            throw new Error(data.error || 'Could not join the waitlist. Please try again.');
+          }
+          showSuccess(name, email);
+        } catch (err) {
+          formErrorBanner.textContent = err.message || 'Network error. Please try again.';
+          formErrorBanner.style.display = 'flex';
+        } finally {
           submitBtn.disabled = false;
           submitBtn.querySelector('span').textContent = 'Request Download Link';
-          showSuccess(name, email);
-        }, 350);
+        }
       });
 
       resetBtn.addEventListener('click', () => {
