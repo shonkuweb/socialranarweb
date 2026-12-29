@@ -21,6 +21,8 @@ const ROUTES = {
   '/': 'index.html',
   '/waitlist': 'waitlist/index.html',
   '/waitlist/': 'waitlist/index.html',
+  '/waitlist/admin': 'waitlist/admin/index.html',
+  '/waitlist/admin/': 'waitlist/admin/index.html',
   '/privacy': 'privacy/index.html',
   '/privacy/': 'privacy/index.html',
   '/delete-account': 'delete-account/index.html',
@@ -28,6 +30,30 @@ const ROUTES = {
   '/child-safety': 'child-safety/index.html',
   '/child-safety/': 'child-safety/index.html',
 };
+
+// Connected SSE clients for real-time waitlist updates
+const sseClients = new Set();
+
+function broadcastSignup(record) {
+  const payload = `event: signup\ndata: ${JSON.stringify(record)}\n\n`;
+  for (const client of sseClients) {
+    try {
+      client.write(payload);
+    } catch {
+      sseClients.delete(client);
+    }
+  }
+}
+
+setInterval(() => {
+  for (const client of sseClients) {
+    try {
+      client.write(': ping\n\n');
+    } catch {
+      sseClients.delete(client);
+    }
+  }
+}, 25_000).unref();
 
 // Simple in-memory rate limit: max 10 signups per IP per 10 minutes
 const rateMap = new Map();
@@ -193,6 +219,27 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, resendConfigured: Boolean(RESEND_API_KEY) });
   }
 
+  if (pathname === '/api/waitlist/stream' && req.method === 'GET') {
+    if (!ADMIN_TOKEN) {
+      return sendJson(res, 403, { error: 'Admin stream disabled (ADMIN_TOKEN not set).' });
+    }
+    const authHeader = req.headers.authorization || '';
+    const queryToken = url.searchParams.get('token') || '';
+    if (authHeader !== `Bearer ${ADMIN_TOKEN}` && queryToken !== ADMIN_TOKEN) {
+      return sendJson(res, 401, { error: 'Unauthorized' });
+    }
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      Connection: 'keep-alive',
+      'X-Accel-Buffering': 'no',
+    });
+    res.write(': connected\n\n');
+    sseClients.add(res);
+    req.on('close', () => sseClients.delete(res));
+    return;
+  }
+
   if (pathname === '/api/waitlist' && req.method === 'GET') {
     if (!ADMIN_TOKEN) {
       return sendJson(res, 403, { error: 'Admin listing disabled (ADMIN_TOKEN not set).' });
@@ -264,13 +311,15 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    const record = { name, email, joinedAt, emailed, emailError };
     try {
-      appendSignup({ name, email, joinedAt, emailed, emailError });
+      appendSignup(record);
     } catch (err) {
       console.error('Failed to persist signup:', err.message);
       return sendJson(res, 500, { error: 'Could not save your signup. Please try again.' });
     }
 
+    broadcastSignup(record);
     return sendJson(res, 200, { ok: true, emailed });
   }
 

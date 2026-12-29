@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waitlist Dashboard — Social Ranar</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="/logo.png?v=2" />
+  <meta name="theme-color" content="#E11D60" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09060b;
+      --surface: rgba(20, 12, 22, 0.88);
+      --surface-solid: #140c16;
+      --border: rgba(255, 160, 195, 0.14);
+      --border-strong: rgba(255, 160, 195, 0.26);
+      --text: #faf5f7;
+      --text-muted: #b5a3ac;
+      --text-soft: #8a7380;
+      --pink: #ff5c93;
+      --magenta: #e11d60;
+      --crimson: #b80046;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --error: #ff7a99;
+      --grad: linear-gradient(135deg, #ff5c93 0%, #e11d60 55%, #b80046 100%);
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(56rem 36rem at 12% 8%, rgba(255, 92, 147, 0.18), transparent 60%),
+        radial-gradient(46rem 30rem at 88% 10%, rgba(225, 29, 96, 0.15), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1140px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    /* Auth Gate */
+    .auth-wrap {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+
+    .auth-card {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 750;
+      font-size: 1.05rem;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 6px 18px rgba(225, 29, 96, 0.3);
+    }
+
+    h1 {
+      margin: 1rem 0 0.35rem;
+      font-size: 1.45rem;
+      letter-spacing: -0.025em;
+    }
+
+    .sub {
+      margin: 0 0 1.4rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #f0e4ea;
+    }
+
+    input[type="password"],
+    input[type="search"] {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(10, 6, 12, 0.88);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus-visible {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 92, 147, 0.25);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 1rem;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 650;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 1rem;
+      color: #fff;
+      background: var(--grad);
+      box-shadow: 0 10px 26px rgba(225, 29, 96, 0.34);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .auth-error {
+      color: var(--error);
+      font-size: 0.84rem;
+      margin-top: 0.7rem;
+      min-height: 1.2em;
+    }
+
+    /* Dashboard */
+    [hidden] { display: none !important; }
+
+    header.topbar {
+      padding-block: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #86efac;
+    }
+
+    .live-pill.offline {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.32);
+      color: #fcd34d;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    main {
+      padding-block: 1.75rem 3rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .stat-value.pink { color: var(--pink); }
+    .stat-value.green { color: #4ade80; }
+    .stat-value.amber { color: #fbbf24; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 380px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: rgba(255, 92, 147, 0.05); }
+
+    tr.new-row {
+      animation: flash 2.2s ease;
+    }
+
+    @keyframes flash {
+      0% { background: rgba(255, 92, 147, 0.25); }
+      100% { background: transparent; }
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-chip.sent {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+
+    .status-chip.pending {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background: #1c1120;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .play-link {
+      color: var(--pink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .play-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Auth Gate -->
+  <div id="authScreen" class="auth-wrap">
+    <form id="authForm" class="auth-card">
+      <div class="brand">
+        <img src="/logo.png?v=2" alt="Social Ranar logo" width="36" height="36" />
+        <span>Social Ranar</span>
+      </div>
+      <h1>Waitlist Dashboard</h1>
+      <p class="sub">Enter your <code>ADMIN_TOKEN</code> to view real-time early access signups.</p>
+      <label for="tokenInput">Admin Token</label>
+      <input id="tokenInput" type="password" autocomplete="current-password" placeholder="Paste ADMIN_TOKEN" required />
+      <button type="submit" class="btn btn-primary">Open Dashboard</button>
+      <div id="authError" class="auth-error" role="alert"></div>
+    </form>
+  </div>
+
+  <!-- Live Dashboard -->
+  <div id="dashboardScreen" hidden>
+    <header class="topbar container">
+      <a class="brand" href="/waitlist">
+        <img src="/logo.png?v=2" alt="Social Ranar logo" width="36" height="36" />
+        <span>Social Ranar &middot; Waitlist</span>
+      </a>
+      <div class="top-right">
+        <span id="liveBadge" class="live-pill offline">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveLabel">Connecting…</span>
+        </span>
+        <a class="play-link" href="https://play.google.com/console/u/0/developers/6662531728868718803/app/4974373155739253558/tracks/internal-testing" target="_blank" rel="noopener">
+          Open Play Console &rarr;
+        </a>
+        <button id="logoutBtn" type="button" class="btn btn-secondary">Sign out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats-grid" aria-label="Waitlist metrics">
+        <div class="stat-card">
+          <div class="stat-label">Total Waitlist Signups</div>
+          <div class="stat-value pink" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Signed Up Today</div>
+          <div class="stat-value" id="statToday">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Invite Emails Sent</div>
+          <div class="stat-value green" id="statSent">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Needs Attention / Retry</div>
+          <div class="stat-value amber" id="statFailed">0</div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="Search by name or email…" aria-label="Search signups" />
+        </div>
+        <div class="actions">
+          <button id="copyEmailsBtn" type="button" class="btn btn-secondary">Copy All Emails</button>
+          <button id="exportCsvBtn" type="button" class="btn btn-secondary">Export CSV</button>
+          <button id="refreshBtn" type="button" class="btn btn-secondary">Refresh</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Invite Email</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody id="signupsBody">
+              <tr><td colspan="5" class="empty">Loading signups…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'sr_waitlist_admin_token';
+      const authScreen = document.getElementById('authScreen');
+      const dashboardScreen = document.getElementById('dashboardScreen');
+      const authForm = document.getElementById('authForm');
+      const tokenInput = document.getElementById('tokenInput');
+      const authError = document.getElementById('authError');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const liveBadge = document.getElementById('liveBadge');
+      const liveLabel = document.getElementById('liveLabel');
+      const statTotal = document.getElementById('statTotal');
+      const statToday = document.getElementById('statToday');
+      const statSent = document.getElementById('statSent');
+      const statFailed = document.getElementById('statFailed');
+      const searchInput = document.getElementById('searchInput');
+      const signupsBody = document.getElementById('signupsBody');
+      const copyEmailsBtn = document.getElementById('copyEmailsBtn');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const toastEl = document.getElementById('toast');
+
+      let token = sessionStorage.getItem(STORAGE_KEY) || '';
+      let signups = [];
+      let eventSource = null;
+      let toastTimer;
+
+      function showToast(msg) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+      }
+
+      function formatTime(iso) {
+        if (!iso) return '—';
+        try {
+          return new Date(iso).toLocaleString(undefined, {
+            month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+        } catch {
+          return iso;
+        }
+      }
+
+      function isToday(iso) {
+        if (!iso) return false;
+        const d = new Date(iso);
+        const now = new Date();
+        return d.getFullYear() === now.getFullYear() &&
+          d.getMonth() === now.getMonth() &&
+          d.getDate() === now.getDate();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function render(highlightKey = '') {
+        const q = searchInput.value.trim().toLowerCase();
+        const total = signups.length;
+        const todayCount = signups.filter((s) => isToday(s.joinedAt)).length;
+        const sentCount = signups.filter((s) => s.emailed).length;
+        const failedCount = total - sentCount;
+
+        statTotal.textContent = String(total);
+        statToday.textContent = String(todayCount);
+        statSent.textContent = String(sentCount);
+        statFailed.textContent = String(failedCount);
+
+        const ordered = [...signups].reverse();
+        const filtered = q
+          ? ordered.filter((s) =>
+              (s.name || '').toLowerCase().includes(q) ||
+              (s.email || '').toLowerCase().includes(q)
+            )
+          : ordered;
+
+        if (!filtered.length) {
+          signupsBody.innerHTML = `<tr><td colspan="5" class="empty">${q ? 'No matching signups.' : 'No signups yet. Share socialranar.com/waitlist to start collecting early users.'}</td></tr>`;
+          return;
+        }
+
+        signupsBody.innerHTML = filtered.map((s, idx) => {
+          const rowNum = total - ordered.indexOf(s);
+          const key = `${s.email}|${s.joinedAt}`;
+          const cls = key === highlightKey ? 'new-row' : '';
+          const chip = s.emailed
+            ? '<span class="status-chip sent">Sent</span>'
+            : `<span class="status-chip pending" title="${escapeHtml(s.emailError || 'Not sent')}">Pending</span>`;
+          return `<tr class="${cls}">
+            <td style="color:var(--text-soft);">${rowNum}</td>
+            <td style="font-weight:600;">${escapeHtml(s.name)}</td>
+            <td><a href="mailto:${escapeHtml(s.email)}" style="color:#ffd6e4;text-decoration:none;">${escapeHtml(s.email)}</a></td>
+            <td>${chip}</td>
+            <td style="color:var(--text-muted);">${escapeHtml(formatTime(s.joinedAt))}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      async function loadSignups() {
+        const resp = await fetch('/api/waitlist', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (resp.status === 401 || resp.status === 403) {
+          throw new Error(resp.status === 403 ? 'ADMIN_TOKEN is not configured on the server.' : 'Invalid ADMIN_TOKEN.');
+        }
+        if (!resp.ok) {
+          throw new Error('Failed to load signups.');
+        }
+        const data = await resp.json();
+        signups = Array.isArray(data.signups) ? data.signups : [];
+        render();
+      }
+
+      function connectStream() {
+        if (eventSource) eventSource.close();
+        liveBadge.classList.add('offline');
+        liveLabel.textContent = 'Connecting…';
+
+        eventSource = new EventSource(`/api/waitlist/stream?token=${encodeURIComponent(token)}`);
+        eventSource.onopen = () => {
+          liveBadge.classList.remove('offline');
+          liveLabel.textContent = 'Live';
+        };
+        eventSource.addEventListener('signup', (e) => {
+          try {
+            const record = JSON.parse(e.data);
+            signups.push(record);
+            render(`${record.email}|${record.joinedAt}`);
+            showToast(`New signup: ${record.email}`);
+          } catch {}
+        });
+        eventSource.onerror = () => {
+          liveBadge.classList.add('offline');
+          liveLabel.textContent = 'Reconnecting…';
+        };
+      }
+
+      async function openDashboard(candidateToken) {
+        token = candidateToken.trim();
+        await loadSignups();
+        sessionStorage.setItem(STORAGE_KEY, token);
+        authScreen.hidden = true;
+        dashboardScreen.hidden = false;
+        connectStream();
+      }
+
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        authError.textContent = '';
+        try {
+          await openDashboard(tokenInput.value);
+        } catch (err) {
+          authError.textContent = err.message || 'Could not sign in.';
+        }
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        if (eventSource) eventSource.close();
+        sessionStorage.removeItem(STORAGE_KEY);
+        token = '';
+        signups = [];
+        dashboardScreen.hidden = true;
+        authScreen.hidden = false;
+        tokenInput.value = '';
+      });
+
+      searchInput.addEventListener('input', () => render());
+
+      refreshBtn.addEventListener('click', async () => {
+        try {
+          await loadSignups();
+          showToast('Refreshed');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      copyEmailsBtn.addEventListener('click', async () => {
+        const unique = [...new Set(signups.map((s) => s.email).filter(Boolean))];
+        if (!unique.length) return showToast('No emails to copy yet.');
+        try {
+          await navigator.clipboard.writeText(unique.join(', '));
+          showToast(`Copied ${unique.length} email${unique.length === 1 ? '' : 's'}`);
+        } catch {
+          showToast('Clipboard blocked — export CSV instead.');
+        }
+      });
+
+      exportCsvBtn.addEventListener('click', () => {
+        const header = ['Name', 'Email', 'Invite Email Sent', 'Error', 'Joined At'];
+        const rows = signups.map((s) => [
+          s.name || '',
+          s.email || '',
+          s.emailed ? 'yes' : 'no',
+          s.emailError || '',
+          s.joinedAt || ''
+        ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        const csv = [header.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `socialranar-waitlist-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      if (token) {
+        openDashboard(token).catch(() => {
+          sessionStorage.removeItem(STORAGE_KEY);
+          token = '';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
