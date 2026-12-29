@@ -477,7 +477,7 @@
       const refreshBtn = document.getElementById('refreshBtn');
       const toastEl = document.getElementById('toast');
 
-      let token = sessionStorage.getItem(STORAGE_KEY) || '';
+      let token = localStorage.getItem(STORAGE_KEY) || '';
       let signups = [];
       let eventSource = null;
       let toastTimer;
@@ -601,7 +601,7 @@
       async function openDashboard(candidateToken) {
         token = candidateToken.trim();
         await loadSignups();
-        sessionStorage.setItem(STORAGE_KEY, token);
+        localStorage.setItem(STORAGE_KEY, token);
         authScreen.hidden = true;
         dashboardScreen.hidden = false;
         connectStream();
@@ -619,7 +619,7 @@
 
       logoutBtn.addEventListener('click', () => {
         if (eventSource) eventSource.close();
-        sessionStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_KEY);
         token = '';
         signups = [];
         dashboardScreen.hidden = true;
@@ -670,7 +670,7 @@
 
       if (token) {
         openDashboard(token).catch(() => {
-          sessionStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(STORAGE_KEY);
           token = '';
         });
       }
